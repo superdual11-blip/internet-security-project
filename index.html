@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интернет-безопасность — тест</title>
+<style>
+body { background:#eeeeee; color:#222; font-family:Arial,sans-serif; margin:0; }
+header { background:#254b70; color:white; padding:18px 10px; text-align:center; }
+header h1 { margin:0; font-size:28px; }
+nav { background:#ddd; text-align:center; padding:10px; border-bottom:1px solid #aaa; }
+nav a { color:#17456d; margin:0 12px; }
+main { width:90%; max-width:850px; margin:22px auto; }
+.box { background:white; border:1px solid #bbb; padding:18px; margin-bottom:18px; }
+h2 { color:#254b70; margin-top:0; }
+button { background:#315f89; color:white; border:0; padding:9px 15px; cursor:pointer; }
+button:hover { background:#214361; }
+.question { border-top:1px solid #ddd; padding:12px 0; }
+label { display:block; margin:7px 0; cursor:pointer; }
+#result { background:#fff8d9; border:1px solid #d5c477; padding:14px; margin-top:15px; }
+footer { text-align:center; color:#666; font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Интернет-безопасность</h1>
+  <p>Проверь, насколько ты готов противостоять интернет-угрозам</p>
+</header>
+<nav>
+  <a href="#about">О проекте</a>
+  <a href="#rules">Правила безопасности</a>
+  <a href="#test">Пройти тест</a>
+</nav>
+<main>
+  <section class="box" id="about">
+    <h2>О проекте</h2>
+    <p>Этот сайт создан в рамках индивидуального проекта «Информационная безопасность в сети».</p>
+    <p>Его цель — помочь пользователям узнать об основных угрозах в интернете и проверить свои знания.</p>
+  </section>
+
+  <section class="box" id="rules">
+    <h2>Основные правила безопасности</h2>
+    <ul>
+      <li>Используй разные сложные пароли для разных сайтов.</li>
+      <li>Не переходи по подозрительным ссылкам и проверяй адрес сайта.</li>
+      <li>Не отправляй незнакомым людям личные данные и коды из сообщений.</li>
+      <li>Обновляй программы и скачивай приложения из проверенных источников.</li>
+      <li>Если столкнулся с угрозами в сети, сохрани доказательства и обратись к взрослому, которому доверяешь.</li>
+    </ul>
+  </section>
+
+  <section class="box" id="test">
+    <h2>Тест: насколько ты защищён в интернете?</h2>
+    <p>Выбери один ответ на каждый вопрос и нажми кнопку «Проверить результат».</p>
+    <form id="quiz">
+      <div class="question">
+        <b>1. Что лучше делать с паролями?</b>
+        <label><input type="radio" name="q1" value="0"> Использовать один пароль везде</label>
+        <label><input type="radio" name="q1" value="1"> Использовать разные сложные пароли</label>
+        <label><input type="radio" name="q1" value="0"> Ставить дату рождения</label>
+      </div>
+      <div class="question">
+        <b>2. Пришло письмо со ссылкой «Срочно войдите в аккаунт». Что делать?</b>
+        <label><input type="radio" name="q2" value="0"> Сразу перейти по ссылке</label>
+        <label><input type="radio" name="q2" value="1"> Проверить отправителя и адрес сайта</label>
+        <label><input type="radio" name="q2" value="0"> Переслать пароль отправителю</label>
+      </div>
+      <div class="question">
+        <b>3. Можно ли отправлять незнакомцу код из SMS?</b>
+        <label><input type="radio" name="q3" value="0"> Да, если он просит вежливо</label>
+        <label><input type="radio" name="q3" value="1"> Нет, такие коды нельзя сообщать</label>
+        <label><input type="radio" name="q3" value="0"> Да, если он представился поддержкой</label>
+      </div>
+      <div class="question">
+        <b>4. Что делать, если тебе угрожают в интернете?</b>
+        <label><input type="radio" name="q4" value="1"> Сохранить сообщения и рассказать взрослому</label>
+        <label><input type="radio" name="q4" value="0"> Начать угрожать в ответ</label>
+        <label><input type="radio" name="q4" value="0"> Отправить свои личные данные</label>
+      </div>
+      <div class="question">
+        <b>5. Откуда безопаснее скачивать приложения?</b>
+        <label><input type="radio" name="q5" value="0"> С любого сайта из поиска</label>
+        <label><input type="radio" name="q5" value="1"> Из официальных магазинов и с сайтов разработчиков</label>
+        <label><input type="radio" name="q5" value="0"> По случайной ссылке из чата</label>
+      </div>
+      <button type="button" onclick="checkQuiz()">Проверить результат</button>
+      <button type="reset" onclick="document.getElementById('result').classList.add('hidden')">Сбросить</button>
+    </form>
+    <div id="result" class="hidden"></div>
+  </section>
+</main>
+<footer>Индивидуальный проект по информатике · 2026</footer>
+<script>
+function checkQuiz() {
+  const form = document.getElementById('quiz');
+  let score = 0, answered = 0;
+  for (let i = 1; i <= 5; i++) {
+    const answer = form.querySelector('input[name="q' + i + '"]:checked');
+    if (answer) { answered++; score += Number(answer.value); }
+  }
+  const box = document.getElementById('result');
+  box.classList.remove('hidden');
+  if (answered < 5) {
+    box.innerHTML = '<b>Ответь на все 5 вопросов.</b> Сейчас отвечено: ' + answered + ' из 5.';
+    return;
+  }
+  let level, advice;
+  if (score >= 4) {
+    level = 'Хороший уровень!';
+    advice = 'Ты знаешь основные правила. Продолжай использовать уникальные пароли, проверять ссылки и беречь личные данные.';
+  } else if (score >= 2) {
+    level = 'Средний уровень.';
+    advice = 'Некоторые правила уже знакомы, но стоит повторить тему фишинга, паролей и защиты личных данных.';
+  } else {
+    level = 'Нужно улучшить знания.';
+    advice = 'Внимательно прочитай правила безопасности выше. Не сообщай пароли и коды, проверяй ссылки и проси помощи у взрослого в сложной ситуации.';
+  }
+  box.innerHTML = '<h3>' + level + '</h3><p>Твой результат: <b>' + score + ' из 5</b>.</p><p>' + advice + '</p>';
+}
+</script>
+</body>
+</html>
